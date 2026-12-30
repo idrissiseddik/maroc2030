@@ -268,9 +268,11 @@
       padding: 0.38rem 0;
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 34px;
+      gap: 0.22rem;
+      min-height: 52px;
       box-shadow: none;
     }
 
@@ -316,6 +318,34 @@
       font-size: 0.7rem;
       color: #ffe082;
       animation: starSpin 3.5s linear infinite;
+    }
+
+    .sponsor-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .portfolio-line {
+      margin-top: 0;
+      text-align: center;
+      font-size: 0.72rem;
+    }
+
+    .portfolio-link {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .portfolio-link:hover {
+      color: var(--ma-gold);
+      text-decoration: underline;
+      transform: translateY(-1px);
     }
 
     @keyframes starSpin {
@@ -674,6 +704,7 @@
         toastTitle: "مرحبا بكم",
         footer: "© 2030 المغرب — كأس العالم",
         sponsor: "هنا مكان الرعاة",
+        portfolio: "زوروا معرض أعمال مصمم الموقع",
       },
       fr: {
         name: "Français",
@@ -685,6 +716,7 @@
         toastTitle: "Bienvenue",
         footer: "© 2030 Maroc — Coupe du Monde",
         sponsor: "Espace réservé aux sponsors",
+        portfolio: "Visitez le portfolio du webmaster",
       },
       en: {
         name: "English",
@@ -696,6 +728,7 @@
         toastTitle: "Welcome",
         footer: "© 2030 Morocco — World Cup",
         sponsor: "Sponsors space",
+        portfolio: "Visit the webmaster's portfolio",
       },
       es: {
         name: "Español",
@@ -707,6 +740,7 @@
         toastTitle: "Bienvenidos",
         footer: "© 2030 Marruecos — Mundial",
         sponsor: "Espacio para patrocinadores",
+        portfolio: "Visita el portafolio del webmaster",
       },
       pt: {
         name: "Português",
@@ -718,6 +752,7 @@
         toastTitle: "Bem-vindos",
         footer: "© 2030 Marrocos — Mundial",
         sponsor: "Espaço para patrocinadores",
+        portfolio: "Visite o portfólio do webmaster",
       },
       de: {
         name: "Deutsch",
@@ -729,6 +764,7 @@
         toastTitle: "Willkommen",
         footer: "© 2030 Marokko — Weltmeisterschaft",
         sponsor: "Platz für Sponsoren",
+        portfolio: "Besuchen Sie das Portfolio des Webmasters",
       },
     };
 
@@ -825,21 +861,52 @@
               >
                 {currentAnim === "marquee" ? (
                   <div className="sponsor-marquee-track" key={`m-${lang}`}>
-                    <span className="sponsor-item sponsor-marquee-item">
-                      <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
-                      {current.sponsor}
-                    </span>
-                    <span className="sponsor-item sponsor-marquee-item" aria-hidden="true">
-                      <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
-                      {current.sponsor}
-                    </span>
+                    <div className="sponsor-stack sponsor-marquee-item">
+                      <span className="sponsor-item">
+                        <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
+                        {current.sponsor}
+                      </span>
+                      <a
+                        href="https://mywebs-steel.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="portfolio-link portfolio-line"
+                      >
+                        {current.portfolio}
+                      </a>
+                    </div>
+                    <div className="sponsor-stack sponsor-marquee-item" aria-hidden="true">
+                      <span className="sponsor-item">
+                        <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
+                        {current.sponsor}
+                      </span>
+                      <a
+                        href="https://mywebs-steel.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="portfolio-link portfolio-line"
+                        tabIndex={-1}
+                      >
+                        {current.portfolio}
+                      </a>
+                    </div>
                   </div>
                 ) : (
-                  <span className="sponsor-item" key={`${currentAnim}-${lang}`}>
-                    <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
-                    {current.sponsor}
-                    <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
-                  </span>
+                  <div className="sponsor-stack" key={`${currentAnim}-${lang}`}>
+                    <span className="sponsor-item">
+                      <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
+                      {current.sponsor}
+                      <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
+                    </span>
+                    <a
+                      href="https://mywebs-steel.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="portfolio-link portfolio-line"
+                    >
+                      {current.portfolio}
+                    </a>
+                  </div>
                 )}
               </div>
             </footer>
