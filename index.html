@@ -113,7 +113,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 1.5rem 1rem;
+      padding: 1.5rem 1rem 7rem;
     }
 
     /* Borderless Centered Content Over Star */
@@ -233,10 +233,239 @@
       text-transform: uppercase;
     }
 
-    .footer-note {
-      margin-top: 1.75rem;
+    .copyright-note {
       font-size: 0.8rem;
       color: rgba(255, 255, 255, 0.72);
+      text-align: center;
+    }
+
+    /* Footer (Fixed at bottom on mobile, inline on desktop) */
+    .footer-note {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      margin: 0;
+      padding: 0.55rem 0 calc(0.65rem + env(safe-area-inset-bottom));
+      background: rgba(15, 15, 15, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: none;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Multi-Animation Sponsors Badge */
+    .sponsor-badge-wrap {
+      width: 100vw;
+      max-width: 100%;
+      margin: 0.45rem auto 0;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+      padding: 0.38rem 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      box-shadow: none;
+    }
+
+    @keyframes borderGlow {
+      0% {
+        border-color: rgba(245, 208, 97, 0.4);
+        box-shadow: 0 0 8px rgba(245, 208, 97, 0.12);
+      }
+      100% {
+        border-color: rgba(245, 208, 97, 0.95);
+        box-shadow: 0 0 18px rgba(245, 208, 97, 0.45), 0 0 6px rgba(0, 98, 51, 0.35);
+      }
+    }
+
+    .sponsor-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: sponsorScrollLtr 7s linear infinite;
+    }
+
+    [dir="rtl"] .sponsor-marquee-track {
+      animation-name: sponsorScrollRtl;
+    }
+
+    .sponsor-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ma-gold);
+      white-space: nowrap;
+      letter-spacing: 0.35px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .sponsor-marquee-item {
+      padding: 0 1.35rem;
+    }
+
+    .sponsor-star {
+      font-size: 0.7rem;
+      color: #ffe082;
+      animation: starSpin 3.5s linear infinite;
+    }
+
+    @keyframes starSpin {
+      0% { transform: rotate(0deg) scale(1); opacity: 0.85; }
+      50% { transform: rotate(180deg) scale(1.25); opacity: 1; }
+      100% { transform: rotate(360deg) scale(1); opacity: 0.85; }
+    }
+
+    /* Animation 1: Marquee Scroll */
+    @keyframes sponsorScrollLtr {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes sponsorScrollRtl {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+
+    /* Animation 2: Golden Shimmer + Pulse */
+    .anim-shimmer .sponsor-item {
+      background: linear-gradient(90deg, #f5d061 0%, #ffffff 45%, #f5d061 60%, #c1272d 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerSweep 2.4s linear infinite, gentlePulse 1.6s ease-in-out infinite;
+    }
+    @keyframes shimmerSweep {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Animation 3: Elastic Bounce */
+    .anim-bounce .sponsor-item {
+      animation: elasticBounce 1.8s ease-in-out infinite;
+    }
+    @keyframes elasticBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-4px) scale(1.05); }
+      50% { transform: translateY(2px) scale(0.98); }
+      75% { transform: translateY(-2px) scale(1.03); }
+    }
+
+    /* Animation 4: 3D Flip & Sway */
+    .anim-flip .sponsor-item {
+      animation: flipSway 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes flipSway {
+      0% { opacity: 0; transform: perspective(300px) rotateX(-80deg) scale(0.85); }
+      30% { opacity: 1; transform: perspective(300px) rotateX(12deg) scale(1.04); }
+      50% { opacity: 1; transform: perspective(300px) rotateX(-6deg) scale(1); }
+      75% { opacity: 1; transform: perspective(300px) rotateX(0deg) scale(1.02); }
+      100% { opacity: 0.9; transform: perspective(300px) rotateX(0deg) scale(1); }
+    }
+
+    /* Animation 5: Zoom Glow Wave */
+    .anim-zoom .sponsor-item {
+      animation: zoomGlowWave 2.2s ease-in-out infinite;
+    }
+    @keyframes zoomGlowWave {
+      0%, 100% {
+        transform: scale(0.95);
+        text-shadow: 0 0 6px rgba(245, 208, 97, 0.4);
+      }
+      50% {
+        transform: scale(1.09);
+        text-shadow: 0 0 16px rgba(245, 208, 97, 0.95), 0 0 24px rgba(0, 230, 118, 0.6);
+      }
+    }
+
+
+    /* Animation 6: Full-Width Sweep Left to Right */
+    .anim-slide-lr .sponsor-item {
+      animation: sweepLR 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    }
+    @keyframes sweepLR {
+      0% { opacity: 0; transform: translateX(-42vw); }
+      20% { opacity: 1; transform: translateX(0); }
+      80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(42vw); }
+    }
+
+    /* Animation 7: Full-Width Sweep Right to Left */
+    .anim-slide-rl .sponsor-item {
+      animation: sweepRL 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    }
+    @keyframes sweepRL {
+      0% { opacity: 0; transform: translateX(42vw); }
+      20% { opacity: 1; transform: translateX(0); }
+      80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(-42vw); }
+    }
+
+    /* Animation 8: Moroccan Neon Glow Cycle (Gold / Green / Red) */
+    .anim-neon .sponsor-item {
+      animation: neonCycle 2.4s ease-in-out infinite;
+    }
+    @keyframes neonCycle {
+      0%, 100% { color: #f5d061; text-shadow: 0 0 10px rgba(245, 208, 97, 0.9), 0 0 22px rgba(245, 208, 97, 0.5); }
+      33% { color: #00e676; text-shadow: 0 0 10px rgba(0, 230, 118, 0.9), 0 0 22px rgba(0, 230, 118, 0.5); }
+      66% { color: #ff6b6b; text-shadow: 0 0 10px rgba(255, 82, 82, 0.9), 0 0 22px rgba(193, 39, 45, 0.6); }
+    }
+
+    /* Animation 9: Elastic RubberBand */
+    .anim-rubber .sponsor-item {
+      animation: rubberBand 1.8s ease-in-out infinite;
+    }
+    @keyframes rubberBand {
+      0%, 100% { transform: scale3d(1, 1, 1); }
+      30% { transform: scale3d(1.18, 0.84, 1); }
+      45% { transform: scale3d(0.88, 1.12, 1); }
+      60% { transform: scale3d(1.08, 0.94, 1); }
+      75% { transform: scale3d(0.97, 1.03, 1); }
+    }
+
+    /* Animation 10: Pendulum Swing */
+    .anim-swing .sponsor-item {
+      transform-origin: center top;
+      animation: swingWave 1.8s ease-in-out infinite;
+    }
+    @keyframes swingWave {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(5deg); }
+      40% { transform: rotate(-4deg); }
+      60% { transform: rotate(2.5deg); }
+      80% { transform: rotate(-1.5deg); }
+    }
+
+    /* Animation 11: Heartbeat Double Pulse */
+    .anim-heartbeat .sponsor-item {
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.14); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.14); }
+      70% { transform: scale(1); }
+    }
+
+    /* Animation 12: Letter Spacing Expand Wave */
+    .anim-wave .sponsor-item {
+      animation: spacingWave 2.4s ease-in-out infinite;
+    }
+    @keyframes spacingWave {
+      0%, 100% { letter-spacing: 0.3px; opacity: 0.88; transform: scale(0.96); }
+      50% { letter-spacing: 2.2px; opacity: 1; transform: scale(1.04); text-shadow: 0 0 14px rgba(245, 208, 97, 0.85); }
     }
 
     @keyframes fadeUp {
@@ -330,12 +559,27 @@
     }
 
     @media (min-width: 576px) {
+      .app-container {
+        padding: 1.5rem 1rem;
+      }
       .hero-card {
         padding: 3rem 2.5rem;
       }
       .lang-btn {
         min-width: 66px;
         padding: 0.55rem 0.75rem;
+      }
+      .footer-note {
+        position: static;
+        margin-top: 1.75rem;
+        padding: 0;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-top: none;
+      }
+      .sponsor-badge-wrap {
+        margin-top: 0.85rem;
       }
     }
   </style>
@@ -429,6 +673,7 @@
         desc: "إطلاق الموقع بمناسبة كأس العالم 2030 في المغرب.",
         toastTitle: "مرحبا بكم",
         footer: "© 2030 المغرب — كأس العالم",
+        sponsor: "هنا مكان الرعاة",
       },
       fr: {
         name: "Français",
@@ -439,6 +684,7 @@
         desc: "Lancement du site pour la Coupe du Monde 2030 au Maroc.",
         toastTitle: "Bienvenue",
         footer: "© 2030 Maroc — Coupe du Monde",
+        sponsor: "Espace réservé aux sponsors",
       },
       en: {
         name: "English",
@@ -449,6 +695,7 @@
         desc: "Website launching for the 2030 World Cup in Morocco.",
         toastTitle: "Welcome",
         footer: "© 2030 Morocco — World Cup",
+        sponsor: "Sponsors space",
       },
       es: {
         name: "Español",
@@ -459,6 +706,7 @@
         desc: "Lanzamiento del sitio para el Mundial 2030 en Marruecos.",
         toastTitle: "Bienvenidos",
         footer: "© 2030 Marruecos — Mundial",
+        sponsor: "Espacio para patrocinadores",
       },
       pt: {
         name: "Português",
@@ -469,6 +717,7 @@
         desc: "Lançamento do site para o Mundial 2030 em Marrocos.",
         toastTitle: "Bem-vindos",
         footer: "© 2030 Marrocos — Mundial",
+        sponsor: "Espaço para patrocinadores",
       },
       de: {
         name: "Deutsch",
@@ -479,14 +728,18 @@
         desc: "Start der Website zur Weltmeisterschaft 2030 in Marokko.",
         toastTitle: "Willkommen",
         footer: "© 2030 Marokko — Weltmeisterschaft",
+        sponsor: "Platz für Sponsoren",
       },
     };
 
     const LANG_ORDER = ["ar", "fr", "en", "es", "pt", "de"];
+    const SPONSOR_ANIMS = ["marquee", "shimmer", "bounce", "flip", "zoom", "slide-lr", "slide-rl", "neon", "rubber", "swing", "heartbeat", "wave"];
 
     function App() {
       const [lang, setLang] = useState("ar");
+      const [animIdx, setAnimIdx] = useState(0);
       const current = TRANSLATIONS[lang];
+      const currentAnim = SPONSOR_ANIMS[animIdx];
 
       useEffect(() => {
         document.documentElement.lang = lang;
@@ -494,6 +747,13 @@
         document.body.dir = current.dir;
         document.title = current.title;
       }, [lang, current]);
+
+      useEffect(() => {
+        const interval = setInterval(() => {
+          setAnimIdx((prev) => (prev + 1) % SPONSOR_ANIMS.length);
+        }, 3200);
+        return () => clearInterval(interval);
+      }, []);
 
       const handleLanguageChange = (newLang) => {
         if (newLang === lang) return;
@@ -553,10 +813,36 @@
               })}
             </div>
 
-            <div className="footer-note">
+            <div className="copyright-note mt-4">
               <i className="fa-solid fa-globe me-1 ms-1" aria-hidden="true"></i>
               {current.footer}
             </div>
+
+            <footer className="footer-note">
+              <div
+                className={`sponsor-badge-wrap anim-${currentAnim}`}
+                aria-label={current.sponsor}
+              >
+                {currentAnim === "marquee" ? (
+                  <div className="sponsor-marquee-track" key={`m-${lang}`}>
+                    <span className="sponsor-item sponsor-marquee-item">
+                      <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
+                      {current.sponsor}
+                    </span>
+                    <span className="sponsor-item sponsor-marquee-item" aria-hidden="true">
+                      <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
+                      {current.sponsor}
+                    </span>
+                  </div>
+                ) : (
+                  <span className="sponsor-item" key={`${currentAnim}-${lang}`}>
+                    <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
+                    {current.sponsor}
+                    <i className="fa-solid fa-star sponsor-star" aria-hidden="true"></i>
+                  </span>
+                )}
+              </div>
+            </footer>
           </section>
         </main>
       );
